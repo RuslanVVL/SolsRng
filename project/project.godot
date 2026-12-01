@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="godot cpp template"
+config/name="Sols RNG"
 run/main_scene="uid://bxmj84y2rnmul"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -25,4 +25,9 @@ window/size/viewport_width=540
 window/size/viewport_height=1200
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/stretch/scale=1.5
 window/handheld/orientation=1
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
