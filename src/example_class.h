@@ -1,0 +1,41 @@
+#pragma once
+
+#include "godot_cpp/variant/packed_string_array.hpp"
+#include "godot_cpp/variant/dictionary.hpp"
+#include "sols_core.hpp"
+#include "godot_cpp/classes/ref_counted.hpp"
+#include "godot_cpp/classes/wrapped.hpp"
+#include "godot_cpp/variant/variant.hpp"
+
+using namespace godot;
+
+class ExampleClass : public RefCounted {
+	GDCLASS(ExampleClass, RefCounted)
+
+private:
+	SolsCore core;
+
+protected:
+	static void _bind_methods();
+
+public:
+	ExampleClass() = default;
+	~ExampleClass() override = default;
+
+	void print_type(const Variant &p_variant) const;
+	String roll_word();
+	int get_rolls() const;
+
+	String get_preview_word();
+	Dictionary get_inventory_dict() const;
+	String get_save_string() const;
+	void set_save_string(const String &p_data);
+	String get_sorted_inventory_text() const;
+
+	bool use_heavenly();
+	bool use_godlike();
+	int get_heavenly() const;
+	int get_godlike() const;
+	double get_potion_luck() const;
+
+};
