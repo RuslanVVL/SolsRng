@@ -79,8 +79,10 @@ grow_vertical = 2
 [node name="InventoryLabel" type="Label" parent="InventoryPanel" unique_id=1899959059]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 6
 text = "Инвентарь"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CloseInvButton" type="Button" parent="InventoryPanel" unique_id=1671384554]
 layout_mode = 2
