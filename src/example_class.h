@@ -38,4 +38,8 @@ public:
 	int get_godlike() const;
 	int get_heavenly_active() const;
 	int get_godlike_active() const;
+
+	String get_aura_color(const String &p_name) const;
+
+	String get_colored_inventory_text() const;
 };

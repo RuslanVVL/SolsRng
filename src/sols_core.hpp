@@ -5,7 +5,12 @@
 #include <algorithm>
 #include <map>
 
-struct Word { std::string name; long long rarity; };
+struct Word { 
+    std::string name; 
+    long long rarity; 
+    std::string color_hex = "#ffffff"; 
+};
+
     
     class SolsCore
     {
@@ -36,123 +41,196 @@ struct Word { std::string name; long long rarity; };
 
     public:
                 SolsCore() {
-            // --- 100,000,000+ ---
-            pool.push_back({"Equinox", 2500000000LL});
-            pool.push_back({"Luminosity", 1200000000LL});
-            pool.push_back({"Pixelation", 1073741824LL});
-            pool.push_back({"Aegis", 825000000});
-            pool.push_back({"Ruins", 500000000});
-            pool.push_back({"Sovereign", 750000000});
-            pool.push_back({"Matrix_Overdrive", 503000000});
-            pool.push_back({"Apostolos", 444000000});
-            pool.push_back({"Gargantua", 430000000});
-            pool.push_back({"Abyssal_Hunter", 400000000});
-            pool.push_back({"Bloodlust", 300000000});
-            pool.push_back({"Overture_History", 300000000});
-            pool.push_back({"Atlas", 360000000});
-            pool.push_back({"Archangel", 250000000});
-            pool.push_back({"Overture", 150000000});
-            pool.push_back({"Symphony", 175000000});
-            pool.push_back({"Impeached", 200000000});
-            pool.push_back({"Starscourge_Radiant", 100000000});
+            // --- TRANSCENDENT (1,000,000,000+) ---
+            pool.push_back({"Tree_House", 3800000000LL, "#4dff88"});
+            pool.push_back({"Equinox", 2500000000LL, "#f0f0ff"});
+            pool.push_back({"Breakthrough", 1999999999LL, "#e6f2ff"});
+            pool.push_back({"Luminosity", 1200000000LL, "#fff7b2"});
+            pool.push_back({"Pixelation", 1073741824LL, "#ff55ff"});
 
-            // --- 1,000,000 - 99,999,999 ---
-            pool.push_back({"Chromatic_Genesis", 99999999});
-            pool.push_back({"Flying_Dutchman", 80000000});
-            pool.push_back({"Exotic_Apex", 49999500});
-            pool.push_back({"Matrix", 50000000});
-            pool.push_back({"Overseer", 45000000});
-            pool.push_back({"Ethereal", 35000000});
-            pool.push_back({"Arcane_Dark", 30000000});
-            pool.push_back({"Chromatic", 20000000});
-            pool.push_back({"Sirius", 14000000});
-            pool.push_back({"Starscourge", 10000000});
-            pool.push_back({"Sailor", 12000000});
-            pool.push_back({"Arcane_Legacy", 15000000});
-            pool.push_back({"Hurricane", 13500000});
-            pool.push_back({"Twilight", 6000000});
-            pool.push_back({"Hades", 6666666});
-            pool.push_back({"Hyper_Volt", 7500000});
-            pool.push_back({"Poseidon", 4000000});
-            pool.push_back({"Zeus", 4500000});
-            pool.push_back({"Solar_Solstice", 5000000});
-            pool.push_back({"Lunar_Full_Moon", 5000000});
-            pool.push_back({"Galaxy", 5000000});
-            pool.push_back({"Virtual", 2500000});
-            pool.push_back({"Unbound", 2000000});
-            pool.push_back({"Gravitational", 2000000});
-            pool.push_back({"Bounded", 200000});
-            pool.push_back({"Arcane", 1000000});
-            pool.push_back({"Astral", 1336000});
+            // --- GLORIOUS (100,000,000 - 999,999,999) ---
+            pool.push_back({"Aegis", 825000000, "#4da6ff"});
+            pool.push_back({"Sovereign", 750000000, "#ffd700"});
+            pool.push_back({"Matrix_Overdrive", 503000000, "#ff2a2a"});
+            pool.push_back({"Ruins", 500000000, "#66cc99"});
+            pool.push_back({"Apostolos", 444000000, "#cc1111"});
+            pool.push_back({"Gargantua", 430000000, "#ff6600"});
+            pool.push_back({"Abyssal_Hunter", 400000000, "#0044cc"});
+            pool.push_back({"Chillsear", 375000000, "#99e6ff"});
+            pool.push_back({"Flora_Evergreen", 370073730, "#33cc66"});
+            pool.push_back({"Atlas", 360000000, "#d4af37"});
+            pool.push_back({"Orchestra", 336870912, "#ffe699"});
+            pool.push_back({"Cytokinesis", 330400472, "#ff66b3"});
+            pool.push_back({"Lotusfall", 320000000, "#ff99cc"});
+            pool.push_back({"Perpetual", 315000000, "#80bfff"});
+            pool.push_back({"Dreamer", 315000000, "#d9b3ff"});
+            pool.push_back({"Maelstrom", 309999999, "#3385ff"});
+            pool.push_back({"Bloodlust", 300000000, "#8b0000"});
+            pool.push_back({"Overture_History", 300000000, "#50c878"});
+            pool.push_back({"Exotic_Void", 299999999, "#cc33ff"});
+            pool.push_back({"Prophecy", 275649430, "#ffd11a"});
+            pool.push_back({"Astral_Zodiac", 267200000, "#9966ff"});
+            pool.push_back({"Archangel", 250000000, "#ffe066"});
+            pool.push_back({"Virtual_Memory", 232232232, "#00e6e6"});
+            pool.push_back({"Hypervolt_Ever_Storm", 225000000, "#b366ff"});
+            pool.push_back({"Lumenpool", 220000000, "#ffff99"});
+            pool.push_back({"Impeached", 200000000, "#9933ff"});
+            pool.push_back({"Felled", 180000000, "#cc3333"});
+            pool.push_back({"Symphony", 175000000, "#80dfff"});
+            pool.push_back({"Aichmalotos", 170000000, "#ff8080"});
+            pool.push_back({"Overture", 150000000, "#3399ff"});
+            pool.push_back({"Hammerhead", 120000000, "#4d94ff"});
+            pool.push_back({"Lily", 112000000, "#ffb3d9"});
+            pool.push_back({"Starscourge_Radiant", 100000000, "#ffaa80"});
+            pool.push_back({"Spectraflow", 100000000, "#66ffcc"});
+            pool.push_back({"Chromatic_Genesis", 99999999, "#e0b3ff"});
 
-            // --- 10,000 - 999,999 ---
-            pool.push_back({"Kyawthuite", 850000});
-            pool.push_back({"Undefined", 1111111});
-            pool.push_back({"Celestial", 350000});
-            pool.push_back({"Exotic", 99999});
-            pool.push_back({"Jade", 125000});
-            pool.push_back({"Aether", 180000});
-            pool.push_back({"Comet", 120000});
-            pool.push_back({"Permafrost", 73500});
-            pool.push_back({"Stormal", 90000});
-            pool.push_back({"Nautilus", 70000});
-            pool.push_back({"Hazard_Rays", 70000});
-            pool.push_back({"Flushed_Lobotomy", 69000});
-            pool.push_back({"Twilight_Iridescent_Memory", 60000000});
-            pool.push_back({"Diaboli_Void", 100400});
-            pool.push_back({"Undead_Devil", 120000});
-            pool.push_back({"Lunar", 50000});
-            pool.push_back({"Solar", 50000});
-            pool.push_back({"Flushed", 6900});
-            pool.push_back({"Undead", 12000});
-            pool.push_back({"Corrosive", 12000});
-            pool.push_back({"Rage_Heated", 12800});
-            pool.push_back({"Leak", 14000});
-            pool.push_back({"Powered", 16384});
-            pool.push_back({"Aquatic", 40000});
-            pool.push_back({"Nihility", 9000});
+            // --- EXALTED & MYTHIC (1,000,000 - 99,999,999) ---
+            pool.push_back({"Flying_Dutchman", 80000000, "#2eb872"});
+            pool.push_back({"Twilight_Iridescent_Memory", 60000000, "#c299ff"});
+            pool.push_back({"Matrix", 50000000, "#00ff44"});
+            pool.push_back({"Exotic_Apex", 49999500, "#ff3366"});
+            pool.push_back({"Overseer", 45000000, "#33cccc"});
+            pool.push_back({"Ethereal", 35000000, "#b380ff"});
+            pool.push_back({"Arcane_Dark", 30000000, "#6600cc"});
+            pool.push_back({"Blizzard", 27315000, "#b3f0ff"});
+            pool.push_back({"Chromatic", 20000000, "#ff66cc"});
+            pool.push_back({"Arcane_Legacy", 15000000, "#99ccff"});
+            pool.push_back({"Sirius", 14000000, "#ffd24d"});
+            pool.push_back({"Hurricane", 13500000, "#66b3ff"});
+            pool.push_back({"Sailor", 12000000, "#3385ff"});
+            pool.push_back({"Starscourge", 10000000, "#ff4d4d"});
+            pool.push_back({"Hyper_Volt", 7500000, "#b31aff"});
+            pool.push_back({"Faith", 7250000, "#fff2cc"});
+            pool.push_back({"Refraction", 7242000, "#b3f0ff"});
+            pool.push_back({"Celestial_Divine", 7200000, "#ffffb3"});
+            pool.push_back({"Anubis", 7200000, "#e6ac00"});
+            pool.push_back({"Hades", 6666666, "#ff3300"});
+            pool.push_back({"Twilight", 6000000, "#8c66ff"});
+            pool.push_back({"Solar_Solstice", 5000000, "#ff9900"});
+            pool.push_back({"Lunar_Full_Moon", 5000000, "#668cff"});
+            pool.push_back({"Galaxy", 5000000, "#751aff"});
+            pool.push_back({"Zeus", 4500000, "#ffff66"});
+            pool.push_back({"Wraith", 4100000, "#666699"});
+            pool.push_back({"Poseidon", 4000000, "#1a8cff"});
+            pool.push_back({"Metabytes", 4000000, "#00ff99"});
+            pool.push_back({"Aquatic_Flame", 4000000, "#ff751a"});
+            pool.push_back({"Bejeweled", 3600000, "#ff66d9"});
+            pool.push_back({"Alice", 3500000, "#99ccff"});
+            pool.push_back({"Evanescent", 3360000, "#80d4ff"});
+            pool.push_back({"Savior", 3200000, "#ffe066"});
+            pool.push_back({"Apatite", 3133133, "#33cccc"});
+            pool.push_back({"Orion", 3000000, "#6699ff"});
+            pool.push_back({"Parasite", 3000000, "#99004d"});
+            pool.push_back({"Virtual", 2500000, "#00e6e6"});
+            pool.push_back({"Unbound", 2000000, "#800020"});
+            pool.push_back({"Gravitational", 2000000, "#7300e6"});
+            pool.push_back({"Buggify", 2000000, "#00cc44"});
+            pool.push_back({"Respawn", 1999999, "#ff4d4d"});
+            pool.push_back({"Archmage", 1766000, "#9933ff"});
+            pool.push_back({"Obsidian", 1750000, "#4d3366"});
+            pool.push_back({"Cosmos", 1520000, "#5c5cd6"});
+            pool.push_back({"Astral", 1336000, "#8533ff"});
+            pool.push_back({"Symbiosis", 1331201, "#66cc66"});
+            pool.push_back({"Rage_Brawler", 1280000, "#ff3333"});
+            pool.push_back({"Undefined", 1111111, "#808080"});
+            pool.push_back({"Magnetic_Reverse_Polarity", 1024000, "#ff4dff"});
+            pool.push_back({"Arcane", 1000000, "#66ccff"});
+            pool.push_back({"Starlight_Kunzite", 1000000, "#ff99e6"});
 
-            // --- 2 - 9,999 ---
-            pool.push_back({"Starlight", 50000});
-            pool.push_back({"Hazard", 7000});
-            pool.push_back({"Quartz", 8192});
-            pool.push_back({"Lost_Soul", 9200});
-            pool.push_back({"Player", 3000});
-            pool.push_back({"Sidereum", 4096});
-            pool.push_back({"Bleeding", 4444});
-            pool.push_back({"ash", 2300});
-            pool.push_back({"Magnetic", 2048});
-            pool.push_back({"Glock", 1700});
-            pool.push_back({"Atomic", 1180});
-            pool.push_back({"Hydrogen", 1111});
-            pool.push_back({"Precious", 1024});
-            pool.push_back({"Penumbra", 1010});
-            pool.push_back({"Umbra", 1010});
-            pool.push_back({"Diaboli", 1004});
-            pool.push_back({"Aquamarine", 900});
-            pool.push_back({"Wind", 900});
-            pool.push_back({"Sapphire", 800});
-            pool.push_back({"Jackpot", 777});
-            pool.push_back({"Ink", 700});
-            pool.push_back({"Gilded", 512});
-            pool.push_back({"Emerald", 500});
-            pool.push_back({"Forbidden", 403});
-            pool.push_back({"Ruby", 350});
-            pool.push_back({"Topaz", 150});
-            pool.push_back({"Rage", 128});
-            pool.push_back({"Dizzy", 123});
-            pool.push_back({"Crystallized", 64});
-            pool.push_back({"Divinus", 32});
-            pool.push_back({"Rare", 16});
-            pool.push_back({"Natural", 8});
-            pool.push_back({"Good", 5});
-            pool.push_back({"Uncommon", 4});
-            pool.push_back({"Common", 2});
+            // --- LEGENDARY, UNIQUE & EPIC (10,000 - 999,999) ---
+            pool.push_back({"Kyawthuite", 850000, "#cc66ff"});
+            pool.push_back({"Warlock", 666000, "#9900cc"});
+            pool.push_back({"Veylune", 550000, "#66b3ff"});
+            pool.push_back({"Artifact", 500000, "#cc9900"});
+            pool.push_back({"Hope", 488725, "#ffff80"});
+            pool.push_back({"Terror", 400000, "#800000"});
+            pool.push_back({"Vortex", 399999, "#3399ff"});
+            pool.push_back({"Celestial", 350000, "#ffff99"});
+            pool.push_back({"Lantern", 333333, "#ff9933"});
+            pool.push_back({"Bounded", 200000, "#3366ff"});
+            pool.push_back({"Aether", 180000, "#fff0b3"});
+            pool.push_back({"Jazz", 160000, "#ffcc00"});
+            pool.push_back({"Spectre", 140000, "#b3b3cc"});
+            pool.push_back({"Jade", 125000, "#00cc66"});
+            pool.push_back({"Comet", 120000, "#4dd2ff"});
+            pool.push_back({"Undead_Devil", 120000, "#b30000"});
+            pool.push_back({"Divinus_Angel", 120000, "#ffffcc"});
+            pool.push_back({"Diaboli_Void", 100400, "#4d0099"});
+            pool.push_back({"Exotic", 99999, "#ff3399"});
+            pool.push_back({"Stormal", 90000, "#85a3e0"});
+            pool.push_back({"Flow", 87000, "#66ffd9"});
+            pool.push_back({"Permafrost", 73500, "#99ffff"});
+            pool.push_back({"Nautilus", 70000, "#007399"});
+            pool.push_back({"Hazard_Rays", 70000, "#99ff33"});
+            pool.push_back({"Flushed_Lobotomy", 69000, "#ff99cc"});
+            pool.push_back({"Lunar", 50000, "#6699ff"});
+            pool.push_back({"Solar", 50000, "#ffaa00"});
+            pool.push_back({"Starlight", 50000, "#fff2cc"});
+            pool.push_back({"Star_Rider", 50000, "#ffd633"});
+            pool.push_back({"Aquatic", 40000, "#1ab2ff"});
+            pool.push_back({"Watt", 32768, "#ffff4d"});
+            pool.push_back({"Copper", 29000, "#cc7a00"});
+            pool.push_back({"Marsh", 25000, "#558000"});
+            pool.push_back({"Crowned", 20000, "#ffdb4d"});
+            pool.push_back({"Powered", 16384, "#ffff00"});
+            pool.push_back({"Leak", 14000, "#33334d"});
+            pool.push_back({"Rage_Heated", 12800, "#ff4d00"});
+            pool.push_back({"Kawaii", 12300, "#ff99cc"});
+            pool.push_back({"Undead", 12000, "#339933"});
+            pool.push_back({"Corrosive", 12000, "#66cc00"});
 
+            // --- RARE, UNCOMMON & COMMON (2 - 9,999) ---
+            pool.push_back({"Atomic_Ribonucleic", 9876, "#33ff77"});
+            pool.push_back({"Lost_Soul", 9200, "#99ccff"});
+            pool.push_back({"Nihility", 9000, "#595959"});
+            pool.push_back({"Honey", 8335, "#ffbf00"});
+            pool.push_back({"Quartz", 8192, "#ffb3d9"});
+            pool.push_back({"Doodle", 7500, "#ffffff"});
+            pool.push_back({"Hazard", 7000, "#ccff33"});
+            pool.push_back({"Flushed", 6900, "#ff80bf"});
+            pool.push_back({"Targeted", 5000, "#ff1a1a"});
+            pool.push_back({"Flutter", 5000, "#b3e6ff"});
+            pool.push_back({"Hellfire", 4776, "#ff4d00"});
+            pool.push_back({"Bleeding", 4444, "#cc0000"});
+            pool.push_back({"Sidereum", 4096, "#9966ff"});
+            pool.push_back({"Cola", 3999, "#994d00"});
+            pool.push_back({"Flora", 3700, "#66ff66"});
+            pool.push_back({"Player", 3000, "#66b3ff"});
+            pool.push_back({"Glacier", 2304, "#99ebff"});
+            pool.push_back({"ash", 2300, "#8c8c8c"});
+            pool.push_back({"Magnetic", 2048, "#cc33ff"});
+            pool.push_back({"Glock", 1700, "#a6a6a6"});
+            pool.push_back({"Atomic", 1180, "#00ff80"});
+            pool.push_back({"Hydrogen", 1111, "#80e5ff"});
+            pool.push_back({"Precious", 1024, "#ffd11a"});
+            pool.push_back({"Penumbra", 1010, "#4d4d80"});
+            pool.push_back({"Umbra", 1010, "#333366"});
+            pool.push_back({"Diaboli", 1004, "#cc0033"});
+            pool.push_back({"Aquamarine", 900, "#33ffd6"});
+            pool.push_back({"Wind", 900, "#b3ffd9"});
+            pool.push_back({"Sapphire", 800, "#1a66ff"});
+            pool.push_back({"Jackpot", 777, "#ffcc00"});
+            pool.push_back({"Ink", 700, "#404040"});
+            pool.push_back({"Gilded", 512, "#e6b800"});
+            pool.push_back({"Emerald", 500, "#00cc44"});
+            pool.push_back({"Forbidden", 403, "#990000"});
+            pool.push_back({"Ruby", 350, "#ff1a40"});
+            pool.push_back({"Topaz", 150, "#ffaa00"});
+            pool.push_back({"Rage", 128, "#ff3300"});
+            pool.push_back({"Dizzy", 123, "#cc99ff"});
+            pool.push_back({"Crystallized", 64, "#80dfff"});
+            pool.push_back({"Divinus", 32, "#ffff99"});
+            pool.push_back({"Rare", 16, "#4da6ff"});
+            pool.push_back({"Natural", 8, "#66cc66"});
+            pool.push_back({"Good", 5, "#80ff80"});
+            pool.push_back({"Uncommon", 4, "#bfbfbf"});
+            pool.push_back({"Common", 2, "#e6e6e6"});
             std::sort(pool.begin(), pool.end(), [](const Word& a, const Word& b) {
-                return a.rarity > b.rarity;
+            return a.rarity > b.rarity;
             });
-        }
+            }
+        
             Word roll() 
         {
             roll_count ++;
@@ -284,5 +362,40 @@ int get_heavenly_count() const { return heavenly_potions; }
 int get_godlike_count() const { return godlike_potions; }
 int get_heavenly_active() const { return heavenly_active_rolls; }
 int get_godlike_active() const { return godlike_active_rolls; }
+
+std::string get_aura_color(const std::string& aura_name) const {
+    for (const auto& w : pool) {
+        if (w.name == aura_name) {
+            if (w.color_hex != "#ffffff") return w.color_hex;
+            if (w.rarity >= 100000000LL) return "#ff4dff"; // 100M+ (Global)
+            if (w.rarity >= 10000000LL)  return "#ff3333"; // 10M+ (Mythic)
+            if (w.rarity >= 1000000LL)   return "#ff66cc"; // 1M+ (Exalted)
+            if (w.rarity >= 100000LL)    return "#aa66ff"; // 100k+
+            if (w.rarity >= 10000LL)     return "#3399ff"; // 10k+
+            if (w.rarity >= 1000LL)      return "#33cc66"; // 1k+
+            return "#cccccc";                              // Обычные
+        }
+    }
+    return "#ffffff";
+}
+
+std::string get_colored_inventory_bbcode() const {
+    if (inventory.empty()) return "Инвентарь пуст";
+
+    std::vector<Word> owned;
+    for (const auto& w : pool) {
+        if (inventory.count(w.name) && inventory.at(w.name) > 0) {
+            owned.push_back(w);
+        }
+    }
+
+    std::string out = "--- ИНВЕНТАРЬ ---\n";
+    for (const auto& w : owned) {
+        int count = inventory.at(w.name);
+        std::string hex = get_aura_color(w.name);
+        out += "[color=" + hex + "]" + w.name + "[/color] (1 / " + std::to_string(w.rarity) + ") x" + std::to_string(count) + "\n";
+    }
+    return out;
+}
 
 };
