@@ -17,40 +17,44 @@ func save_now() -> void:
 	file.store_string(rng.get_save_string())
 
 func update_ui() -> void:
-	var rolls_str = "Бросков: " + str(rng.get_rolls())
+	var h_inv = rng.get_heavenly()
+	var g_inv = rng.get_godlike()
 	var h_act = rng.get_heavenly_active()
 	var g_act = rng.get_godlike_active()
+	
+	var rolls_str = "Бросков: " + str(rng.get_rolls())
 	if h_act > 0 or g_act > 0:
 		rolls_str += "\n[H: " + str(h_act) + " | G: " + str(g_act) + "]"
 	$VBoxContainer/RollsLabel.text = rolls_str
-
-	$InventoryPanel/InventoryLabel.text = rng.get_sorted_inventory_text()
-	$PotionsPanel/VBoxContainer/UseHeavenlyButton.text = "Heavenly (+150k): " + str(rng.get_heavenly())
-	$PotionsPanel/VBoxContainer/UseGodlikeButton.text = "Godlike (+400k): " + str(rng.get_godlike())
+	
+	$InventoryPanel/InventoryLabel.text = rng.get_sorted_inventory_text().replace("_", " ")
+	
+	$PotionsPanel/VBoxContainer/UseHeavenlyButton.text = "Heavenly (+150k): " + str(h_inv)
+	$PotionsPanel/VBoxContainer/UseGodlikeButton.text = "Godlike (+400k): " + str(g_inv)
 
 func _on_roll_button_pressed() -> void:
 	if is_rolling:
 		return
-
+	
 	is_rolling = true
 	$VBoxContainer/RollButton.disabled = true
-
+	
 	if not $VBoxContainer/QuickRollButton.button_pressed:
 		var delay = 0.04
 		for i in range(10):
-			$VBoxContainer/ResultLabel.text = rng.get_preview_word()
+			$VBoxContainer/ResultLabel.text = rng.get_preview_word().replace("_", " ")
 			await get_tree().create_timer(delay).timeout
 			delay += 0.025
-
+	
 	var final_word = rng.roll_word()
-	$VBoxContainer/ResultLabel.text = final_word
-
+	$VBoxContainer/ResultLabel.text = final_word.replace("_", " ")
+	
 	save_now()
 	update_ui()
-
+	
 	is_rolling = false
 	$VBoxContainer/RollButton.disabled = false
-
+	
 	if $VBoxContainer/AutoRollButton.button_pressed:
 		await get_tree().create_timer(0.15).timeout
 		if $VBoxContainer/AutoRollButton.button_pressed and not is_rolling:
