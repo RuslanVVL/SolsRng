@@ -12,11 +12,18 @@ func _ready() -> void:
 	$PotionsPanel.visible = false
 	update_ui()
 
+func save_now() -> void:
+	var file = FileAccess.open("user://save.txt", FileAccess.WRITE)
+	file.store_string(rng.get_save_string())
+
 func update_ui() -> void:
-	$VBoxContainer/RollsLabel.text = "Бросков: " + str(rng.get_rolls())
-	if rng.get_potion_luck() > 0:
-		$VBoxContainer/RollsLabel.text += " [ЗЕЛЬЕ АКТИВНО!]"
-	
+	var rolls_str = "Бросков: " + str(rng.get_rolls())
+	var h_act = rng.get_heavenly_active()
+	var g_act = rng.get_godlike_active()
+	if h_act > 0 or g_act > 0:
+		rolls_str += "\n[H: " + str(h_act) + " | G: " + str(g_act) + "]"
+	$VBoxContainer/RollsLabel.text = rolls_str
+
 	$InventoryPanel/InventoryLabel.text = rng.get_sorted_inventory_text()
 	$PotionsPanel/VBoxContainer/UseHeavenlyButton.text = "Heavenly (+150k): " + str(rng.get_heavenly())
 	$PotionsPanel/VBoxContainer/UseGodlikeButton.text = "Godlike (+400k): " + str(rng.get_godlike())
@@ -24,27 +31,26 @@ func update_ui() -> void:
 func _on_roll_button_pressed() -> void:
 	if is_rolling:
 		return
-	
+
 	is_rolling = true
 	$VBoxContainer/RollButton.disabled = true
-	
+
 	if not $VBoxContainer/QuickRollButton.button_pressed:
 		var delay = 0.04
 		for i in range(10):
 			$VBoxContainer/ResultLabel.text = rng.get_preview_word()
 			await get_tree().create_timer(delay).timeout
 			delay += 0.025
-	
+
 	var final_word = rng.roll_word()
 	$VBoxContainer/ResultLabel.text = final_word
-	
-	var file = FileAccess.open("user://save.txt", FileAccess.WRITE)
-	file.store_string(rng.get_save_string())
+
+	save_now()
 	update_ui()
-	
+
 	is_rolling = false
 	$VBoxContainer/RollButton.disabled = false
-	
+
 	if $VBoxContainer/AutoRollButton.button_pressed:
 		await get_tree().create_timer(0.15).timeout
 		if $VBoxContainer/AutoRollButton.button_pressed and not is_rolling:
@@ -71,11 +77,21 @@ func _on_close_potions_button_pressed() -> void:
 	$PotionsPanel.visible = false
 
 func _on_use_heavenly_button_pressed() -> void:
-	if rng.use_heavenly():
-		$PotionsPanel.visible = false
+	if rng.use_heavenly(1):
+		save_now()
 		update_ui()
 
 func _on_use_godlike_button_pressed() -> void:
-	if rng.use_godlike():
-		$PotionsPanel.visible = false
+	if rng.use_godlike(1):
+		save_now()
+		update_ui()
+
+func _on_use_all_heavenly_button_pressed() -> void:
+	if rng.use_heavenly(rng.get_heavenly()):
+		save_now()
+		update_ui()
+
+func _on_use_all_godlike_button_pressed() -> void:
+	if rng.use_godlike(rng.get_godlike()):
+		save_now()
 		update_ui()

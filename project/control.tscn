@@ -122,9 +122,19 @@ grow_vertical = 2
 
 [node name="UseHeavenlyButton" type="Button" parent="PotionsPanel/VBoxContainer" unique_id=1988296303]
 layout_mode = 2
+text = "Heavenly (+150k)"
+
+[node name="UseAllHeavenlyButton" type="Button" parent="PotionsPanel/VBoxContainer" unique_id=2034578394]
+layout_mode = 2
+text = "Использовать все Heavenly"
 
 [node name="UseGodlikeButton" type="Button" parent="PotionsPanel/VBoxContainer" unique_id=8404503]
 layout_mode = 2
+text = "Godlike (+400k)"
+
+[node name="UseAllGodlikeButton" type="Button" parent="PotionsPanel/VBoxContainer" unique_id=1602256441]
+layout_mode = 2
+text = "Использовать все Godlike"
 
 [node name="ClosePotionsButton" type="Button" parent="PotionsPanel/VBoxContainer" unique_id=822901050]
 layout_mode = 2
@@ -136,5 +146,7 @@ text = "Закрыть"
 [connection signal="pressed" from="VBoxContainer/OpenPotionsButton" to="." method="_on_open_potions_button_pressed"]
 [connection signal="pressed" from="InventoryPanel/CloseInvButton" to="." method="_on_close_inv_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/UseHeavenlyButton" to="." method="_on_use_heavenly_button_pressed"]
+[connection signal="pressed" from="PotionsPanel/VBoxContainer/UseAllHeavenlyButton" to="." method="_on_use_all_heavenly_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/UseGodlikeButton" to="." method="_on_use_godlike_button_pressed"]
+[connection signal="pressed" from="PotionsPanel/VBoxContainer/UseAllGodlikeButton" to="." method="_on_use_all_godlike_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/ClosePotionsButton" to="." method="_on_close_potions_button_pressed"]

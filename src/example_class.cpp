@@ -9,12 +9,12 @@ void ExampleClass::_bind_methods() {
 	godot::ClassDB::bind_method(D_METHOD("get_save_string"), &ExampleClass::get_save_string);
 	godot::ClassDB::bind_method(D_METHOD("set_save_string", "data"), &ExampleClass::set_save_string);
 	godot::ClassDB::bind_method(D_METHOD("get_sorted_inventory_text"), &ExampleClass::get_sorted_inventory_text);
-	godot::ClassDB::bind_method(godot::D_METHOD("use_heavenly"), &ExampleClass::use_heavenly);
-	godot::ClassDB::bind_method(godot::D_METHOD("use_godlike"), &ExampleClass::use_godlike);
-	godot::ClassDB::bind_method(godot::D_METHOD("get_heavenly"), &ExampleClass::get_heavenly);
-	godot::ClassDB::bind_method(godot::D_METHOD("get_godlike"), &ExampleClass::get_godlike);
-	godot::ClassDB::bind_method(godot::D_METHOD("get_potion_luck"), &ExampleClass::get_potion_luck);
-
+	godot::ClassDB::bind_method(godot::D_METHOD("use_heavenly", "amount"), &ExampleClass::use_heavenly);
+    godot::ClassDB::bind_method(godot::D_METHOD("use_godlike", "amount"), &ExampleClass::use_godlike);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_heavenly"), &ExampleClass::get_heavenly);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_godlike"), &ExampleClass::get_godlike);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_heavenly_active"), &ExampleClass::get_heavenly_active);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_godlike_active"), &ExampleClass::get_godlike_active);
 }
 
 void ExampleClass::print_type(const Variant &p_variant) const {
@@ -63,22 +63,10 @@ String ExampleClass::get_sorted_inventory_text() const {
     return result;
 }
 
-bool ExampleClass::use_heavenly() {
-	return core.use_heavenly();
-}
+bool ExampleClass::use_heavenly(int p_amount) { return core.use_heavenly(p_amount); }
+bool ExampleClass::use_godlike(int p_amount) { return core.use_godlike(p_amount); }
+int ExampleClass::get_heavenly() const { return core.get_heavenly_count(); }
+int ExampleClass::get_godlike() const { return core.get_godlike_count(); }
+int ExampleClass::get_heavenly_active() const { return core.get_heavenly_active(); }
+int ExampleClass::get_godlike_active() const { return core.get_godlike_active(); }
 
-bool ExampleClass::use_godlike() {
-	return core.use_godlike();
-}
-
-int ExampleClass::get_heavenly() const {
-	return core.get_heavenly_count();
-}
-
-int ExampleClass::get_godlike() const {
-	return core.get_godlike_count();
-}
-
-double ExampleClass::get_potion_luck() const {
-	return core.get_active_potion_luck();
-}

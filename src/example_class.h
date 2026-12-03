@@ -32,10 +32,10 @@ public:
 	void set_save_string(const String &p_data);
 	String get_sorted_inventory_text() const;
 
-	bool use_heavenly();
-	bool use_godlike();
+	bool use_heavenly(int p_amount);
+	bool use_godlike(int p_amount);
 	int get_heavenly() const;
 	int get_godlike() const;
-	double get_potion_luck() const;
-
+	int get_heavenly_active() const;
+	int get_godlike_active() const;
 };
