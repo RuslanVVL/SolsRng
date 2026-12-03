@@ -15,6 +15,8 @@ void ExampleClass::_bind_methods() {
     godot::ClassDB::bind_method(godot::D_METHOD("get_godlike"), &ExampleClass::get_godlike);
     godot::ClassDB::bind_method(godot::D_METHOD("get_heavenly_active"), &ExampleClass::get_heavenly_active);
     godot::ClassDB::bind_method(godot::D_METHOD("get_godlike_active"), &ExampleClass::get_godlike_active);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_aura_color", "name"), &ExampleClass::get_aura_color);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_colored_inventory_text"), &ExampleClass::get_colored_inventory_text);
 }
 
 void ExampleClass::print_type(const Variant &p_variant) const {
@@ -70,3 +72,12 @@ int ExampleClass::get_godlike() const { return core.get_godlike_count(); }
 int ExampleClass::get_heavenly_active() const { return core.get_heavenly_active(); }
 int ExampleClass::get_godlike_active() const { return core.get_godlike_active(); }
 
+String ExampleClass::get_aura_color(const String &p_name) const {
+    godot::CharString cs = p_name.utf8();
+    std::string hex = core.get_aura_color(std::string(cs.get_data(), cs.length()));
+    return String::utf8(hex.c_str());
+}
+
+String ExampleClass::get_colored_inventory_text() const {
+    return String::utf8(core.get_colored_inventory_bbcode().c_str());
+}

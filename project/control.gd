@@ -27,7 +27,7 @@ func update_ui() -> void:
 		rolls_str += "\n[H: " + str(h_act) + " | G: " + str(g_act) + "]"
 	$VBoxContainer/RollsLabel.text = rolls_str
 	
-	$InventoryPanel/InventoryLabel.text = rng.get_sorted_inventory_text().replace("_", " ")
+	$InventoryPanel/InventoryLabel.text = rng.get_colored_inventory_text().replace("_", " ")
 	
 	$PotionsPanel/VBoxContainer/UseHeavenlyButton.text = "Heavenly (+150k): " + str(h_inv)
 	$PotionsPanel/VBoxContainer/UseGodlikeButton.text = "Godlike (+400k): " + str(g_inv)
@@ -42,12 +42,15 @@ func _on_roll_button_pressed() -> void:
 	if not $VBoxContainer/QuickRollButton.button_pressed:
 		var delay = 0.04
 		for i in range(10):
-			$VBoxContainer/ResultLabel.text = rng.get_preview_word().replace("_", " ")
+			var prev_word = rng.get_preview_word()
+			$VBoxContainer/ResultLabel.text = prev_word.replace("_", " ")
+			$VBoxContainer/ResultLabel.add_theme_color_override("font_color", Color(rng.get_aura_color(prev_word)))
 			await get_tree().create_timer(delay).timeout
 			delay += 0.025
 	
 	var final_word = rng.roll_word()
 	$VBoxContainer/ResultLabel.text = final_word.replace("_", " ")
+	$VBoxContainer/ResultLabel.add_theme_color_override("font_color", Color(rng.get_aura_color(final_word)))
 	
 	save_now()
 	update_ui()
