@@ -16,15 +16,22 @@ struct Word { std::string name; long long rarity; };
 
         int heavenly_potions = 0;
         int godlike_potions = 0;
-        double active_potion_luck = 0.0; // Удача от выпитого зелья на следующий бросок
+        int heavenly_active_rolls = 0;
+        int godlike_active_rolls = 0;
+        double active_potion_luck = 0.0;
 
         int roll_count = 0;
 
-        double get_total_luck() {
-        double base = 1.0 + active_potion_luck;
+    double get_total_luck() {
+        double bonus = 0.0;
+        if (heavenly_active_rolls > 0) bonus += 150000.0;
+        if (godlike_active_rolls > 0) bonus += 400000.0;
+
+        double base = 1.0 + bonus;
         if (roll_count % 10 == 0) return base * 2.0;
         return base;
     }
+
 
 
     public:
@@ -111,7 +118,7 @@ struct Word { std::string name; long long rarity; };
             pool.push_back({"Quartz", 8192});
             pool.push_back({"Lost_Soul", 9200});
             pool.push_back({"Player", 3000});
-            pool.push_back({" Sidereum", 4096});
+            pool.push_back({"Sidereum", 4096});
             pool.push_back({"Bleeding", 4444});
             pool.push_back({"ash", 2300});
             pool.push_back({"Magnetic", 2048});
@@ -161,17 +168,19 @@ struct Word { std::string name; long long rarity; };
                 if (dist(rng) == 1) 
                 {
                     inventory[word.name]++;
-                    active_potion_luck = 0.0;
+                    if (heavenly_active_rolls > 0) heavenly_active_rolls--;
+                    if (godlike_active_rolls > 0) godlike_active_rolls--;
                     return word;
                 }
             }
             inventory[pool.back().name]++;
-            active_potion_luck = 0.0;
+            if (heavenly_active_rolls > 0) heavenly_active_rolls--;
+            if (godlike_active_rolls > 0) godlike_active_rolls--;
             return pool.back();
         }
 
         std::string export_save_data() const {
-        std::string out = std::to_string(roll_count) + " " + std::to_string(heavenly_potions) + " " + std::to_string(godlike_potions) + "\n";
+        std::string out = std::to_string(roll_count) + " " + std::to_string(heavenly_potions) + " " + std::to_string(godlike_potions) + " " + std::to_string(heavenly_active_rolls) + " " + std::to_string(godlike_active_rolls) + "\n";
         for (const auto& item : inventory) {
             out += item.first + " " + std::to_string(item.second) + "\n";
         }
@@ -181,38 +190,52 @@ struct Word { std::string name; long long rarity; };
         void import_save_data(const std::string& data) {
         size_t pos = data.find('\n');
         if (pos == std::string::npos) return;
-        
+
         std::string header = data.substr(0, pos);
         if (header.empty()) return;
 
-        size_t sp1 = header.find(' ');
-        if (sp1 == std::string::npos) {
-            roll_count = std::stoi(header);
-        } else {
-            roll_count = std::stoi(header.substr(0, sp1));
-            size_t sp2 = header.find(' ', sp1 + 1);
-            if (sp2 != std::string::npos) {
-                heavenly_potions = std::stoi(header.substr(sp1 + 1, sp2 - sp1 - 1));
-                godlike_potions = std::stoi(header.substr(sp2 + 1));
+        const char* ptr = header.c_str();
+        char* end_ptr = nullptr;
+        roll_count = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+        if (end_ptr != ptr && *end_ptr == ' ') {
+            ptr = end_ptr + 1;
+            heavenly_potions = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+            if (end_ptr != ptr && *end_ptr == ' ') {
+                ptr = end_ptr + 1;
+                godlike_potions = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+                if (end_ptr != ptr && *end_ptr == ' ') {
+                ptr = end_ptr + 1;
+                heavenly_active_rolls = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+                if (end_ptr != ptr && *end_ptr == ' ') {
+                    ptr = end_ptr + 1;
+                    godlike_active_rolls = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+                }
             }
         }
+    }
         inventory.clear();
-        
+
         size_t start = pos + 1;
         while (start < data.size()) {
             size_t end = data.find('\n', start);
             if (end == std::string::npos) break;
-            
+
             std::string line = data.substr(start, end - start);
-            size_t space = line.find(' ');
-            if (space != std::string::npos) {
+            size_t space = line.rfind(' ');
+            if (space != std::string::npos && space > 0 && space + 1 < line.size()) {
                 std::string word_name = line.substr(0, space);
-                int count = std::stoi(line.substr(space + 1));
-                inventory[word_name] = count;
+                while (!word_name.empty() && word_name[0] == ' ') {
+                    word_name.erase(0, 1);
+                }
+                int count = static_cast<int>(std::strtoll(line.c_str() + space + 1, nullptr, 10));
+                if (!word_name.empty() && count > 0) {
+                    inventory[word_name] += count;
+                }
             }
             start = end + 1;
         }
     }
+
 
     int get_roll_count() const {return roll_count;}
    
@@ -241,22 +264,25 @@ const std::vector<Word>& get_pool() const {
     return pool;
 }
 
-bool use_heavenly() {
-    if (heavenly_potions <= 0 || active_potion_luck > 0.0) return false;
-    heavenly_potions--;
-    active_potion_luck = 150000.0;
+bool use_heavenly(int amount = 1) {
+    if (heavenly_potions <= 0 || amount <= 0) return false;
+    int to_use = std::min(heavenly_potions, amount);
+    heavenly_potions -= to_use;
+    heavenly_active_rolls += to_use;
     return true;
 }
 
-bool use_godlike() {
-    if (godlike_potions <= 0 || active_potion_luck > 0.0) return false;
-    godlike_potions--;
-    active_potion_luck = 400000.0;
+bool use_godlike(int amount = 1) {
+    if (godlike_potions <= 0 || amount <= 0) return false;
+    int to_use = std::min(godlike_potions, amount);
+    godlike_potions -= to_use;
+    godlike_active_rolls += to_use;
     return true;
 }
 
 int get_heavenly_count() const { return heavenly_potions; }
 int get_godlike_count() const { return godlike_potions; }
-double get_active_potion_luck() const { return active_potion_luck; }
+int get_heavenly_active() const { return heavenly_active_rolls; }
+int get_godlike_active() const { return godlike_active_rolls; }
 
 };
