@@ -60,6 +60,10 @@ text = "Инвентарь"
 layout_mode = 2
 text = "Зелья"
 
+[node name="OpenGearsButton" type="Button" parent="VBoxContainer" unique_id=980223384]
+layout_mode = 2
+text = "Перчатки"
+
 [node name="InventoryBg" type="ColorRect" parent="." unique_id=1833311383]
 visible = false
 layout_mode = 1
@@ -150,13 +154,66 @@ text = "Использовать все Godlike"
 layout_mode = 2
 text = "Закрыть"
 
+[node name="GearsPanel" type="Panel" parent="." unique_id=1883332337]
+custom_minimum_size = Vector2(460, 750)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -375.0
+offset_right = 230.0
+offset_bottom = 375.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GearBG" type="ColorRect" parent="GearsPanel" unique_id=840659890]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.06666667, 0.08235294, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="GearsPanel" unique_id=1523872322]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="GearsList" type="VBoxContainer" parent="GearsPanel/ScrollContainer" unique_id=57570861]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="CloseGearsButton" type="Button" parent="GearsPanel" unique_id=1781474837]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Закрыть"
+
 [connection signal="pressed" from="VBoxContainer/RollButton" to="." method="_on_roll_button_pressed"]
 [connection signal="toggled" from="VBoxContainer/AutoRollButton" to="." method="_on_auto_roll_button_toggled"]
 [connection signal="pressed" from="VBoxContainer/OpenInvButton" to="." method="_on_open_inv_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/OpenPotionsButton" to="." method="_on_open_potions_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/OpenGearsButton" to="." method="_on_open_gears_button_pressed"]
 [connection signal="pressed" from="InventoryPanel/CloseInvButton" to="." method="_on_close_inv_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/UseHeavenlyButton" to="." method="_on_use_heavenly_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/UseAllHeavenlyButton" to="." method="_on_use_all_heavenly_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/UseGodlikeButton" to="." method="_on_use_godlike_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/UseAllGodlikeButton" to="." method="_on_use_all_godlike_button_pressed"]
 [connection signal="pressed" from="PotionsPanel/VBoxContainer/ClosePotionsButton" to="." method="_on_close_potions_button_pressed"]
+[connection signal="pressed" from="GearsPanel/CloseGearsButton" to="." method="_on_close_gears_button_pressed"]
