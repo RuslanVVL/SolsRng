@@ -42,4 +42,10 @@ public:
 	String get_aura_color(const String &p_name) const;
 
 	String get_colored_inventory_text() const;
+
+	double get_roll_speed() const;
+	bool craft_or_equip_gear(const String &p_name);
+	String get_equipped_gear() const;
+	String get_gear_info(const String &p_name) const;
+	PackedStringArray get_gear_names() const;
 };

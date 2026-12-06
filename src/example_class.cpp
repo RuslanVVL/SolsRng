@@ -17,6 +17,11 @@ void ExampleClass::_bind_methods() {
     godot::ClassDB::bind_method(godot::D_METHOD("get_godlike_active"), &ExampleClass::get_godlike_active);
     godot::ClassDB::bind_method(godot::D_METHOD("get_aura_color", "name"), &ExampleClass::get_aura_color);
     godot::ClassDB::bind_method(godot::D_METHOD("get_colored_inventory_text"), &ExampleClass::get_colored_inventory_text);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_roll_speed"), &ExampleClass::get_roll_speed);
+    godot::ClassDB::bind_method(godot::D_METHOD("craft_or_equip_gear", "name"), &ExampleClass::craft_or_equip_gear);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_equipped_gear"), &ExampleClass::get_equipped_gear);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_gear_info", "name"), &ExampleClass::get_gear_info);
+    godot::ClassDB::bind_method(godot::D_METHOD("get_gear_names"), &ExampleClass::get_gear_names);
 }
 
 void ExampleClass::print_type(const Variant &p_variant) const {
@@ -80,4 +85,20 @@ String ExampleClass::get_aura_color(const String &p_name) const {
 
 String ExampleClass::get_colored_inventory_text() const {
     return String::utf8(core.get_colored_inventory_bbcode().c_str());
+}
+
+double ExampleClass::get_roll_speed() const { return core.get_roll_speed_multiplier(); }
+bool ExampleClass::craft_or_equip_gear(const String &p_name) {
+    godot::CharString cs = p_name.utf8();
+    return core.craft_or_equip_gear(std::string(cs.get_data(), cs.length()));
+}
+String ExampleClass::get_equipped_gear() const { return String::utf8(core.get_equipped_gear().c_str()); }
+String ExampleClass::get_gear_info(const String &p_name) const {
+    godot::CharString cs = p_name.utf8();
+    return String::utf8(core.get_gear_info(std::string(cs.get_data(), cs.length())).c_str());
+}
+PackedStringArray ExampleClass::get_gear_names() const {
+    PackedStringArray arr;
+    for (const auto& n : core.get_all_gear_names()) arr.push_back(String::utf8(n.c_str()));
+    return arr;
 }

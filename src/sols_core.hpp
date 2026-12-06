@@ -11,6 +11,21 @@ struct Word {
     std::string color_hex = "#ffffff"; 
 };
 
+struct Ingredient {
+    std::string item_name;
+    int count;
+};
+
+struct Gear {
+    std::string name;
+    double luck_bonus;
+    double speed_bonus;
+    std::string req_gear;
+    std::vector<Ingredient> recipe;
+    bool crafted = false;
+};
+
+
     
     class SolsCore
     {
@@ -28,16 +43,25 @@ struct Word {
         int roll_count = 0;
 
     double get_total_luck() {
-        double bonus = 0.0;
-        if (heavenly_active_rolls > 0) bonus += 150000.0;
-        if (godlike_active_rolls > 0) bonus += 400000.0;
+        double gear_luck = 0.0;
+        for (const auto& g : right_gears) {
+            if (g.name == equipped_right_gear) {
+                gear_luck = g.luck_bonus;
+                break;
+            }
+        }
 
-        double base = 1.0 + bonus;
+        double potion_bonus = 0.0;
+        if (heavenly_active_rolls > 0) potion_bonus += 150000.0;
+        if (godlike_active_rolls > 0) potion_bonus += 400000.0;
+
+        double base = 1.0 + gear_luck + potion_bonus;
         if (roll_count % 10 == 0) return base * 2.0;
         return base;
     }
 
-
+    std::vector<Gear> right_gears;
+    std::string equipped_right_gear = "None";
 
     public:
                 SolsCore() {
@@ -229,6 +253,30 @@ struct Word {
             std::sort(pool.begin(), pool.end(), [](const Word& a, const Word& b) {
             return a.rarity > b.rarity;
             });
+
+            right_gears = {
+                {"Luck_Glove", 0.25, 0.0, "", {{"Divinus", 2}, {"Crystallized", 1}, {"Rare", 3}}}, //
+                {"Desire_Glove", 0.40, 0.0, "", {{"Rage", 1}, {"Diaboli", 1}, {"Ruby", 1}, {"Bleeding", 1}}}, //
+                {"Lunar_Device", 0.0, 0.15, "", {{"Rare", 1}, {"Lunar", 1}, {"Divinus", 1}}}, //
+                {"Solar_Device", 0.50, 0.0, "", {{"Solar", 1}, {"Divinus", 1}, {"Rare", 1}}}, //
+                {"Frozen_Gauntlet", 1.50, -0.25, "", {{"Glacier", 1}, {"Permafrost", 1}}}, //
+                {"Aqua_Device", 0.0, 0.10, "", {{"Aquamarine", 1}, {"Nautilus", 1}, {"Aquatic", 1}}}, //
+                {"Shining_Star", 0.50, 0.0, "", {{"Star_Rider", 1}, {"Starlight", 1}}}, //
+                {"Eclipse_Device", 0.50, 0.15, "Solar_Device", {{"Lunar", 1}}}, //
+                {"Exo_Gauntlet", 1.00, 0.20, "", {{"Magnetic", 2}, {"Precious", 2}, {"Gilded", 3}, {"Sidereum", 1}, {"Exotic", 1}, {"Undead", 1}}}, //
+                {"Windstorm_Device", 1.15, 0.25, "", {{"Wind", 25}, {"Stormal", 1}, {"Aquatic", 1}, {"Bounded", 1}}},
+                {"Subzero_Device", 1.50, 0.30, "", {{"Permafrost", 2}, {"Crystallized", 600}, {"Aquatic", 2}, {"Glacier", 60}, {"Sidereum", 10}, {"Magnetic", 20}, {"Precious", 40}}}, //
+                {"Galactic_Device", 2.50, 0.30, "Eclipse_Device", {{"Galaxy", 1}, {"Sapphire", 100}, {"Solar", 15}, {"Magnetic", 62}, {"Comet", 3}, {"Diaboli", 80}, {"Lunar", 15}}}, //
+                {"Volcanic_Device", 2.90, 0.35, "Windstorm_Device", {{"Hades", 1}, {"Rage_Heated", 10}, {"Diaboli", 140}, {"Rage", 1000}}}, //
+                {"Exoflex_Device", 3.40, 0.35, "Exo_Gauntlet", {{"Arcane", 3}, {"Jade", 5}, {"Exotic", 50}, {"Undead", 35}}}, //
+                {"Hologrammer", 3.95, 0.35, "", {{"Virtual", 2}, {"Matrix", 1}, {"Powered", 250}, {"Watt", 80}}},
+                {"Ragnaroker", 4.55, 0.40, "Volcanic_Device", {{"Hades", 3}, {"Rage_Heated", 45}, {"Solar_Solstice", 2}, {"Bleeding", 300}}}, //
+                {"Starshaper", 7.00, 0.50, "Galactic_Device", {{"Starscourge", 1}, {"Sirius", 2}, {"Galaxy", 5}, {"Starlight", 150}, {"Comet", 30}}}, //
+                {"Neuralyzer", 8.50, 0.70, "Hologrammer", {{"Hyper_Volt", 3}, {"Virtual", 15}, {"Watt", 800}, {"Powered", 1500}}}, //
+                {"Genesis_Drive", 12.00, 1.00, "Neuralyzer", {{"Chromatic_Genesis", 1}, {"Matrix", 2}, {"Chromatic", 2}, {"Hyper_Volt", 10}, {"Virtual", 30}, {"Bounded", 200}, {"Aether", 200}, {"Exotic", 400}, {"Watt", 2400}, {"Powered", 4000}}}, //
+                {"Heavenly_Device", 15.00, 1.20, "Genesis_Drive", {{"Archangel", 1}, {"Prophecy", 1}, {"Faith", 15}, {"Hope", 175}, {"Divinus_Angel", 500}}}, //
+                {"Singularity_Gauntlet", 22.00, 2.00, "Heavenly_Device", {{"Orion", 100}, {"Starlight", 6000}, {"Powered", 12900}, {"Solar", 20000}, {"Lunar", 20000}}} //
+            };
             }
         
             Word roll() 
@@ -262,13 +310,20 @@ struct Word {
         for (const auto& item : inventory) {
             out += item.first + " " + std::to_string(item.second) + "\n";
         }
+
+        out += "GEARS " + equipped_right_gear;
+        for (const auto& g : right_gears) {
+            if (g.crafted) out += " " + g.name;
+        }
+        out += "\n";
+
         return out;
     }
 
-        void import_save_data(const std::string& data) {
+    void import_save_data(const std::string& data) {
         size_t pos = data.find('\n');
         if (pos == std::string::npos) return;
-
+        
         std::string header = data.substr(0, pos);
         if (header.empty()) return;
 
@@ -282,23 +337,45 @@ struct Word {
                 ptr = end_ptr + 1;
                 godlike_potions = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
                 if (end_ptr != ptr && *end_ptr == ' ') {
-                ptr = end_ptr + 1;
-                heavenly_active_rolls = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
-                if (end_ptr != ptr && *end_ptr == ' ') {
                     ptr = end_ptr + 1;
-                    godlike_active_rolls = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+                    heavenly_active_rolls = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+                    if (end_ptr != ptr && *end_ptr == ' ') {
+                        ptr = end_ptr + 1;
+                        godlike_active_rolls = static_cast<int>(std::strtoll(ptr, &end_ptr, 10));
+                    }
                 }
             }
         }
-    }
         inventory.clear();
-
+        
         size_t start = pos + 1;
         while (start < data.size()) {
             size_t end = data.find('\n', start);
             if (end == std::string::npos) break;
-
+            
             std::string line = data.substr(start, end - start);
+            if (line.rfind("GEARS ", 0) == 0) {
+                std::string rest = line.substr(6);
+                size_t p = 0;
+                bool first = true;
+                while (p < rest.size()) {
+                    size_t sp = rest.find(' ', p);
+                    std::string token = (sp == std::string::npos) ? rest.substr(p) : rest.substr(p, sp - p);
+                    if (first) {
+                        equipped_right_gear = token;
+                        first = false;
+                    } else {
+                        for (auto& g : right_gears) {
+                            if (g.name == token) g.crafted = true;
+                        }
+                    }
+                    if (sp == std::string::npos) break;
+                    p = sp + 1;
+                }
+                start = end + 1;
+                continue;
+            }
+
             size_t space = line.rfind(' ');
             if (space != std::string::npos && space > 0 && space + 1 < line.size()) {
                 std::string word_name = line.substr(0, space);
@@ -313,7 +390,6 @@ struct Word {
             start = end + 1;
         }
     }
-
 
     int get_roll_count() const {return roll_count;}
    
@@ -396,6 +472,81 @@ std::string get_colored_inventory_bbcode() const {
         out += "[color=" + hex + "]" + w.name + "[/color] (1 / " + std::to_string(w.rarity) + ") x" + std::to_string(count) + "\n";
     }
     return out;
+}
+
+double get_roll_speed_multiplier() const {
+    for (const auto& g : right_gears) {
+        if (g.name == equipped_right_gear) {
+            return std::max(0.2, 1.0 + g.speed_bonus);
+        }
+    }
+    return 1.0;
+}
+
+bool can_craft_gear(const std::string& gear_name) const {
+    for (const auto& g : right_gears) {
+        if (g.name == gear_name) {
+            if (g.crafted) return false;
+            if (!g.req_gear.empty()) {
+                bool has_req = false;
+                for (const auto& prev : right_gears) {
+                    if (prev.name == g.req_gear && prev.crafted) has_req = true;
+                }
+                if (!has_req) return false;
+            }
+            for (const auto& ing : g.recipe) {
+                auto it = inventory.find(ing.item_name);
+                if (it == inventory.end() || it->second < ing.count) return false;
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
+bool craft_or_equip_gear(const std::string& gear_name) {
+    for (auto& g : right_gears) {
+        if (g.name == gear_name) {
+            if (g.crafted) {
+                equipped_right_gear = g.name;
+                return true;
+            }
+            if (!can_craft_gear(gear_name)) return false;
+            for (const auto& ing : g.recipe) {
+                inventory[ing.item_name] -= ing.count;
+            }
+            g.crafted = true;
+            equipped_right_gear = g.name;
+            return true;
+        }
+    }
+    return false;
+}
+
+std::string get_equipped_gear() const { return equipped_right_gear; }
+
+std::string get_gear_info(const std::string& gear_name) const {
+    for (const auto& g : right_gears) {
+        if (g.name == gear_name) {
+            std::string status = (equipped_right_gear == g.name) ? "[НАДЕТО]" : (g.crafted ? "[СКРАФЧЕНО - НАДЕТЬ]" : "[КРАФТ]");
+            std::string info = g.name + " " + status + "\n";
+            info += "Удача: +" + std::to_string(static_cast<int>(g.luck_bonus * 100)) + "% | Скорость: +" + std::to_string(static_cast<int>(g.speed_bonus * 100)) + "%\nРецепт: ";
+            if (!g.req_gear.empty()) info += g.req_gear + " + ";
+            for (size_t i = 0; i < g.recipe.size(); ++i) {
+                int have = inventory.count(g.recipe[i].item_name) ? inventory.at(g.recipe[i].item_name) : 0;
+                info += g.recipe[i].item_name + " (" + std::to_string(have) + "/" + std::to_string(g.recipe[i].count) + ")";
+                if (i + 1 < g.recipe.size()) info += "\n ";
+            }
+            return info;
+        }
+    }
+    return "";
+}
+
+std::vector<std::string> get_all_gear_names() const {
+    std::vector<std::string> names;
+    for (const auto& g : right_gears) names.push_back(g.name);
+    return names;
 }
 
 };
